@@ -114,3 +114,5 @@ if (nrow(log_table) > 0) {
 }
 
 cat("\nStep 1 finished in", round(as.numeric(difftime(Sys.time(), start_total, units = "mins")), 1), "minutes\n")
+
+# Step 1 finished in 21 minutes
