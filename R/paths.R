@@ -1,0 +1,2 @@
+# Paths of the project
+
