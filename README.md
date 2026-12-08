@@ -98,6 +98,34 @@ In both formats, rows with non-numeric coordinates, coordinates out of range
 The format detected and the number of rows removed for each family are listed in
 `standardisation_log.csv`.
 
+### Note on the former climate extraction
+
+The former extraction script (`get_clim.R`) read the raw occurrence files with
+`read.table(header = TRUE, sep = "\t")`. With its default settings, `read.table()`
+treats an apostrophe as the start of a quoted field, so every apostrophe in a raw
+file (e.g. in a locality name) merged all the lines up to the next apostrophe into
+a single line. This silently removed occurrences in 14 of 86 families (amphibians:
+Bufonidae, Ranidae, Salamandridae; mammals: Canidae, Cervidae, Cricetidae, Leporidae,
+Muridae, Mustelidae, Sciuridae, Soricidae, Vespertilionidae; squamates: Lacertidae,
+Viperidae). For Bufonidae, 271 lines containing an apostrophe caused the loss of
+472,686 occurrences (31%).
+
+This pipeline reads the raw files with `data.table::fread()`, which does not have
+this problem. The 72 other families are identical to the former extraction
+(checked with `scripts/checks/check_01_climate.R`).
+
+### Note on flat P matrices
+
+48 of the 6636 P matrices have one eigenvalue equal to zero (a "flat"
+ellipse). For 42 species, two precipitation variables are identical at all
+their points: bio_17 = bio_19 (the coldest quarter is also the driest one,
+e.g. monsoon climates with dry winters; 37 species) or bio_16 = bio_19 (the
+coldest quarter is also the wettest one, e.g. Mediterranean climates; 5
+species). For 6 species, bio_17 is constant (no rain in the driest quarter).
+These matrices are valid and describe a real property of the climate where
+these species live, so they are kept. Random skewers and Krzanowski do not
+need to invert P.
+
 ## Requirements
 
 R (≥ 4.4) and the packages `terra`, `geodata`, `data.table`, `ape`, `mvMORPH`, `evolqg`.
