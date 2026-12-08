@@ -60,3 +60,5 @@ if (all(check_table$identical_values)) {
   cat("CHECK FAILED for:\n")
   print(check_table[!check_table$identical_values, ])
 }
+
+#Text added for proper commit
