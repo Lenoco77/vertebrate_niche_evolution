@@ -72,6 +72,32 @@ the pipeline rerun at any time.
 - Climate: WorldClim 2.1 (Fick & Hijmans 2017), 10 arc-minutes.
 - Phylogenies: provided by the supervisor (MCC and posterior trees).
 
+### Standardised occurrence files
+
+Created by `scripts/00_standardise_occurrences.R` from the raw files in
+`data/occurrences_raw/`, which are never modified.
+
+Each file `<group>/occ_<Family>.csv` has three columns:
+
+- `species`: species name, with `_` instead of spaces;
+- `longitude`, `latitude`: decimal degrees (WGS84).
+
+### Corrections applied
+
+Two formats exist in the raw files:
+
+1. **Old format**: the columns `longitude` and `latitude` are swapped. The column named
+   `latitude` contains the longitude, and the column named `longitude` contains the
+   latitude. They are swapped back.
+2. **New format**: the header is shifted. The column `lon` contains the longitude, and the
+   column `V3` contains the latitude.
+
+In both formats, rows with non-numeric coordinates, coordinates out of range
+(|longitude| > 180 or |latitude| > 90), or no species name are removed.
+
+The format detected and the number of rows removed for each family are listed in
+`standardisation_log.csv`.
+
 ## Requirements
 
 R (≥ 4.4) and the packages `terra`, `geodata`, `data.table`, `ape`, `mvMORPH`, `evolqg`.
