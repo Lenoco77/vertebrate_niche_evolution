@@ -1,7 +1,10 @@
 # ---------------------------------------------------------
 # check_01_climate.R
-# Checks step 1: the climate extracted by the new pipeline must be identical to
-# the climate files of the former project (supervisor's files and former extraction).
+# Checks step 1: compares the climate extracted by the new pipeline with the
+# climate files of the former project (supervisor's files and former extraction).
+# 14 families are expected to differ: the former script (get_clim.R) read the raw
+# files with read.table(), which treats apostrophes as quotes and lost occurrences
+# (see the README). The check fails only for unexpected differences.
 # For very large files, only the first rows are compared (memory).
 # Output: results/tables/check_01_climate.csv
 # ---------------------------------------------------------
@@ -15,6 +18,12 @@ source("R/functions.R")
 # ----- Settings of this check -----
 folder_former_climate <- "C:/AAA_MASTER/AAA_FIRST_STEP/climate_selection_gradient/data/grid_clim/land"
 max_rows_compared <- 2000000     # number of rows compared for very large files
+
+# Families known to differ from the former extraction (see the README)
+known_differences <- c("Bufonidae", "Ranidae", "Salamandridae",
+                       "Canidae", "Cervidae", "Cricetidae", "Leporidae", "Muridae",
+                       "Mustelidae", "Sciuridae", "Soricidae", "Vespertilionidae",
+                       "Lacertidae", "Viperidae")
 
 check_table <- data.frame()
 
@@ -50,15 +59,21 @@ for (group in groups) {
   }
 }
 
+# ----- Status of each family -----
+check_table$status <- "identical"
+check_table$status[!check_table$identical_values & check_table$family %in% known_differences] <- "expected difference (see README)"
+check_table$status[!check_table$identical_values & !(check_table$family %in% known_differences)] <- "UNEXPECTED DIFFERENCE"
+
 write.csv(check_table, paste0(folder_tables, "/check_01_climate.csv"), row.names = FALSE)
 
 cat("\nFamilies compared:", nrow(check_table), "\n")
-cat("Identical:", sum(check_table$identical_values), "\n")
-if (all(check_table$identical_values)) {
-  cat("CHECK PASSED: the new climate files are identical to the former ones\n")
-} else {
-  cat("CHECK FAILED for:\n")
-  print(check_table[!check_table$identical_values, ])
-}
+cat("Identical:", sum(check_table$status == "identical"), "\n")
+cat("Expected differences:", sum(check_table$status == "expected difference (see README)"), "\n")
+cat("Unexpected differences:", sum(check_table$status == "UNEXPECTED DIFFERENCE"), "\n")
 
-#Text added for proper commit
+if (sum(check_table$status == "UNEXPECTED DIFFERENCE") == 0) {
+  cat("\nCHECK PASSED\n")
+} else {
+  cat("\nCHECK FAILED for:\n")
+  print(check_table[check_table$status == "UNEXPECTED DIFFERENCE", ])
+}
