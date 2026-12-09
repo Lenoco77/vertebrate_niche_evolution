@@ -1,15 +1,20 @@
 # ---------------------------------------------------------
 # 06_figures.R
-# Step 6: I / W / B boxplots (same figures as the former project):
-#  - one figure with all groups
-#  - one figure with one panel per group (B within the group only)
-# Each box contains all the comparisons of its level: every pair of species
-# (I), every species (W), every pair of families (B).
-# One figure per method (random skewers, Krzanowski).
+# Step 6: I / W / B boxplots.
+#  Version 1 (same figures as the former project): each box contains all the
+#  comparisons of its level (every pair of species for I, every species for W,
+#  every pair of families for B).
+#  Version 2: one value per family for I and W (median of the family), so that
+#  every family has the same weight; B as in version 1.
+#  For each version: one figure with all groups and one panel per group,
+#  for each method (random skewers, Krzanowski).
 # Input:  comparisons_I.csv and comparisons_W.csv of each family,
 #         results/tables/comparisons_B.csv
+#         results/tables/step_05_summary.csv (version 2)
 # Output: results/figures/I_W_B_all_groups_<method>.png
 #         results/figures/I_W_B_by_group_<method>.png
+#         results/figures/I_W_B_family_medians_all_groups_<method>.png
+#         results/figures/I_W_B_family_medians_by_group_<method>.png
 # ---------------------------------------------------------
 
 source("R/paths.R")
