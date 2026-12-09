@@ -89,12 +89,6 @@ draw_boxplot <- function(values, title, y_label, add_points, krz_line) {
   }
 }
 
-# Opens a png file with the size of a template area
-open_png <- function(file_name, width) {
-  png(paste0(folder_figures, "/", file_name), width = width, height = figure_height,
-      units = "in", res = figure_resolution, pointsize = figure_text_size)
-}
-
 # ----- 3. Figures -----
 for (method in c("random_skewers", "krzanowski")) {
   method_name <- ifelse(method == "random_skewers", "Random skewers", "Krzanowski")
