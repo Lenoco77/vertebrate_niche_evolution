@@ -107,6 +107,30 @@ text(2.6 * cos(angle_R * pi / 180), 2.6 * sin(angle_R * pi / 180), "R", pos = 3,
 mtext("similarity = overlap of the main axes (3 of 8 in our data)", side = 1, line = 0.6, cex = 0.9)
 invisible(dev.off())
 
+# =========================================================
+# 3. Key idea (introduction): one niche, one push, one response
+# Same ellipse and same push as the random skewers scheme, without R,
+# angle or similarity, so that it can be shown before the methods.
+# =========================================================
+response <- ellipse_matrix(long_axis, short_axis, angle_P) %*% beta
+response <- 2.6 * response / sqrt(sum(response^2))     # longer: the arrow leaves the ellipse
+end_niche <- c(-long_axis * cos(angle_P * pi / 180), -long_axis * sin(angle_P * pi / 180))
+
+open_png("key_idea.png", figure_width_text)
+par(mar = c(0.5, 0.5, 2, 0.5), xpd = NA)
+plot.new()
+plot.window(xlim = c(-3, 5.2), ylim = c(-2.2, 2.2), asp = 1)
+title(main = "A niche responds along its long axis", cex.main = 1.1)
+
+draw_ellipse(long_axis, short_axis, angle_P, colour_P)
+arrows(0, 0, 1.8 * beta[1], 1.8 * beta[2], lwd = 3, length = 0.12)
+arrows(0, 0, response[1], response[2], lwd = 3, length = 0.12, col = colour_P)
+
+text(1.8 * beta[1], 1.8 * beta[2], "change in climate", pos = 1)
+text(response[1], response[2], "change in the niche", pos = 4, col = colour_P, font = 2)
+text(end_niche[1] + 0.4, end_niche[2] - 0.45, "species niche", col = colour_P)     # under the ellipse
+invisible(dev.off())
+
 cat("Figures saved in", folder_figures, "\n")
 cat("Angle between the responses (random skewers):", round(direction_R - direction_P, 1), "degrees\n")
 cat("Angle between the main axes (Krzanowski):", angle_R - angle_P, "degrees\n")
