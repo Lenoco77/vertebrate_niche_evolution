@@ -129,14 +129,13 @@ Options at the top of `scripts/00_run_all.R`:
 | `run_presentation_figures` | TRUE | runs the scripts in `scripts/figures/` |
 
 ---
-
 ## Data
 
 The data are not included in this repository.
 
 - Occurrences: GBIF, downloaded by the supervisor. [GBIF download reference / DOI: TO COMPLETE]
   The raw files are never modified; corrections applied during standardisation are
-  described below and in `data/occurrences_standardised/README.md`.
+  described below.
 - Climate: WorldClim 2.1 (Fick & Hijmans 2017), 1970–2000, 10 arc-minutes (~18 km).
 - Phylogenies: MCC and posterior trees, provided by the supervisor. [Source of the trees: TO COMPLETE]
 
@@ -154,7 +153,7 @@ are measured in the same climate space.
 Created by `scripts/00_standardise_occurrences.R` from the raw files in
 `data/occurrences_raw/`, which are never modified.
 
-Each file `<group>/occ_<Family>.csv` has three columns:
+Each file `data/occurrences_standardised/<group>/occ_<Family>.csv` has three columns:
 
 - `species`: species name, with `_` instead of spaces;
 - `longitude`, `latitude`: decimal degrees (WGS84).
@@ -173,8 +172,7 @@ In both formats, rows with non-numeric coordinates, coordinates out of range
 (|longitude| > 180 or |latitude| > 90), or no species name are removed.
 
 The format detected and the number of rows removed for each family are listed in
-`standardisation_log.csv`.
-
+`data/occurrences_standardised/standardisation_log.csv`, created when step 0 is run.
 ---
 
 ## Methodological notes
