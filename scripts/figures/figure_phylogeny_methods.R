@@ -50,14 +50,14 @@ family_colours <- hcl.colors(length(family_names), "Dark 3")
 names(family_colours) <- family_names
 
 edge_colours <- rep("grey75", nrow(group_tree$edge))
-edge_widths <- rep(0.8, nrow(group_tree$edge))
+edge_widths <- rep(0.2, nrow(group_tree$edge))
 for (f in family_names) {
   tips_f <- group_tree$tip.label[tip_family == f]
   if (length(tips_f) >= 2) {
     edges_f <- which.edge(group_tree, tips_f)
     edge_colours[edges_f] <- family_colours[f]
     if (f == example_family) {
-      edge_widths[edges_f] <- 1.8      # example family drawn a bit thicker
+      edge_widths[edges_f] <- 0.5      # example family drawn a bit thicker
     }
   }
 }
