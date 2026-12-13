@@ -60,10 +60,16 @@ vertebrate_niche_evolution/
 │   └── figures/               figures for the presentation
 ├── data/                      raw and intermediate data (not versioned)
 ├── wc/                        WorldClim layers (not versioned)
-└── results/
-    ├── tables/                summary tables and check results (not versioned)
-    └── figures/               figures
+├── results/                   tables and figures created by the pipeline (not versioned)
+├── README.md
+├── LICENSE
+└── vertebrate_niche_evolution.Rproj
 ```
+
+The folders `data/`, `wc/` and `results/` are listed in `.gitignore`: they are created
+or filled locally when the pipeline is run.
+
+---
 
 ## Pipeline
 
@@ -129,15 +135,16 @@ Options at the top of `scripts/00_run_all.R`:
 | `run_presentation_figures` | TRUE | runs the scripts in `scripts/figures/` |
 
 ---
+
 ## Data
 
 The data are not included in this repository.
 
-- Occurrences: GBIF, downloaded by the supervisor. [GBIF download reference / DOI: TO COMPLETE]
+- Occurrences: GBIF, downloaded by the supervisor. (download reference to be added)
   The raw files are never modified; corrections applied during standardisation are
   described below.
 - Climate: WorldClim 2.1 (Fick & Hijmans 2017), 1970–2000, 10 arc-minutes (~18 km).
-- Phylogenies: MCC and posterior trees, provided by the supervisor. [Source of the trees: TO COMPLETE]
+- Phylogenies: MCC and posterior trees, provided by the supervisor (source to be added).
 
 ### Climate variables
 
@@ -173,6 +180,7 @@ In both formats, rows with non-numeric coordinates, coordinates out of range
 
 The format detected and the number of rows removed for each family are listed in
 `data/occurrences_standardised/standardisation_log.csv`, created when step 0 is run.
+
 ---
 
 ## Methodological notes
@@ -195,7 +203,7 @@ this problem. The 72 other families are identical to the former extraction
 
 ### Note on flat P matrices
 
-48 of the 6636 P matrices have one eigenvalue equal to zero (a "flat"
+48 of the 6,636 P matrices have one eigenvalue equal to zero (a "flat"
 ellipse). For 42 species, two precipitation variables are identical at all
 their points: bio_17 = bio_19 (the coldest quarter is also the driest one,
 e.g. monsoon climates with dry winters; 37 species) or bio_16 = bio_19 (the
@@ -216,7 +224,8 @@ families computed with both, the largest AICc difference is 1e-9 and the largest
 relative difference in R is 3e-8 (`scripts/checks/check_04_pic_vs_default.R`).
 Computing time for these 71 families: about 19 hours with the default method,
 less than 1 minute with "pic". The comparisons (step 5) use the "pic" matrices.
-[TO UPDATE when the 81 families are computed with both methods.]
+The 10 other families (squamates) are, so far, only computed with "pic", because the
+default method takes several days for them.
 
 ### Note on the units of the trees
 
@@ -242,7 +251,7 @@ Thibault Latrille and Anna Marcionetti.
 
 ## License
 
-[TO COMPLETE: e.g. MIT License, to be agreed with the supervisor; add a LICENSE file]
+MIT License, see `LICENSE`.
 
 ## References
 
