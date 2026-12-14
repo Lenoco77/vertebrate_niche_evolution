@@ -3,7 +3,7 @@
 Do the climatic niches of vertebrate species have the same shape as the directions in
 which their families have evolved?
 
-This repository contains the full pipeline of a master project at the University of
+This repository contains the full pipeline of a master first step project at the University of
 Lausanne. It compares, across amphibians, birds, mammals and squamates:
 
 - **P matrices**: the covariance of 8 climatic variables within the niche of each species;
