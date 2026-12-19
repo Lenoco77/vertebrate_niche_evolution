@@ -21,10 +21,16 @@ is_up_to_date <- function(output_file, input_files) {
   return(all(file.mtime(output_file) > file.mtime(input_files)))
 }
 
-# Opens a png file with the height of the PowerPoint template and the given width
-# (figure_width_text, figure_width_two or figure_width_full, see R/parameters.R)
-open_png <- function(file_name, width) {
-  png(paste0(folder_figures, "/", file_name), width = width, height = figure_height,
+# Opens a png file with the size of the chosen format (see R/parameters_figures.R).
+# width: figure_width_text, figure_width_two or figure_width_full
+# height: figure_height by default, or figure_height_full for the figures by class
+open_png <- function(file_name, width, height = figure_height) {
+  folder <- folder_figures
+  if (figure_folder_name != "") {
+    folder <- paste0(folder_figures, "/", figure_folder_name)
+  }
+  dir.create(folder, recursive = TRUE, showWarnings = FALSE)
+  png(paste0(folder, "/", file_name), width = width, height = height,
       units = "in", res = figure_resolution, pointsize = figure_text_size)
 }
 
