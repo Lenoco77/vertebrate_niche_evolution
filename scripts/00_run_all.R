@@ -12,7 +12,7 @@ run_default_method <- FALSE        # step 4 (supervisor's method): very slow (mo
 # step 4b gives the same matrices in less than a minute
 run_checks <- TRUE                 # run the check scripts after each step
 run_check_01 <- FALSE              # needs the former project (path in check_01_climate.R)
-run_presentation_figures <- TRUE   # scripts in scripts/figures/
+run_presentation_figures <- TRUE   # scripts in scripts/figures/ (conceptual figure, presentation figures)
 
 start_all <- Sys.time()
 
@@ -61,7 +61,12 @@ if (run_checks) {
   run_script("scripts/checks/check_05_comparisons.R")
 }
 
+# ----- Step 5b: comparison with the global climate (E) -----
+# Needs the covariance matrix of the global climate (see README, "Data")
+run_script("scripts/05b_comparisons_E.R")
+
 # ----- Step 6: figures -----
+# Format of the figures (paper or presentation): figure_format in R/parameters_figures.R
 run_script("scripts/06_figures.R")
 if (run_presentation_figures) {
   for (script in list.files("scripts/figures", pattern = "\\.R$", full.names = TRUE)) {
